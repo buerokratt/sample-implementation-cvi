@@ -94,15 +94,17 @@ const Header: FC<PropsWithChildren<UserStoreStateProps>> = ({user, toastContext,
         () => typeof Notification !== "undefined" && Notification.permission === "granted"
     );
     const playSoundForNotificationEvent = useCallback((type: SoundNotificationEventType, uuid: string) => {
-        type = type.toUpperCase() as SoundNotificationEventType;
-        if (
-            type === "MESSAGE" ||
-            type === "CHAT_FORWARDED_TO_CSA"
-        ) {
-            const isDocumentVisible = document.visibilityState === "visible";
-            const isChatWindowInUse = isDocumentVisible && useStore.getState().selectedChatId !== null;
-            if (isChatWindowInUse) return;
+        const eventType = type.toUpperCase() as SoundNotificationEventType;
+
+        if (eventType === "CHAT_FORWARDED_TO_CSA") {
             void playForwardedChatSound(uuid);
+        } else if (eventType === "MESSAGE") {
+            const isDocumentVisible = document.visibilityState === "visible";
+            const hasSelectedChat = useStore.getState().selectedChatId !== null;
+
+            if (!isDocumentVisible || !hasSelectedChat) {
+                void playForwardedChatSound(uuid);
+            }
         }
     }, [playForwardedChatSound]);
 
