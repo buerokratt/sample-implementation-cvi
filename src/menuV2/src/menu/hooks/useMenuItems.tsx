@@ -40,8 +40,8 @@ const useMenuItems = (count?: CountConf) => {
     }
 
     const addCountToPathFields = (item: MenuItem) => {
-      if (count && item.path in count) {
-        item.count = count[item.path]
+      if (count && item.path in count && typeof count[item.path] === 'number') {
+        item.count = count[item.path] as number
       }
 
       if (item.children) {

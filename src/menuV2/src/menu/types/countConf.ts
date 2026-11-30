@@ -1,3 +1,4 @@
 export interface CountConf {
-   [key: string]: number
+   authorities?: string[]
+   [key: string]: number | string[] | undefined
 }
