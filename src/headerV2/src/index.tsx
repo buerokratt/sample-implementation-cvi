@@ -30,6 +30,7 @@ import useChatNotifyEffect from "./hooks/useChatNotifyEffect.tsx";
 import { usePlayNotificationSound } from "./hooks/usePlayNotificationSound";
 import {AiOutlineClose} from "react-icons/ai";
 import DomainSelectorBar from "./components/DomainSelectorBar";
+import {useExtendUserSessionMutation} from "./hooks/useExtendUserSessionMutation";
 
 
 type ServiceWorkerNotificationMessage = {
@@ -335,14 +336,8 @@ const Header: FC<PropsWithChildren<UserStoreStateProps>> = ({user, toastContext,
         },
     });
 
-    const extendUserSessionMutation = useMutation({
-        mutationFn: () => apiDev.post("extend", {}),
-        onSuccess: () => {
-            reconnect()
-
-            const sessionLength = Number(userInfo?.JWTExpirationTimestamp) - Number(userInfo?.JWTCreated);
-            if (sessionLength > 0) localStorage.setItem("exp", String(Date.now() + sessionLength));
-        },
+    const extendUserSessionMutation = useExtendUserSessionMutation({
+        onSuccess: (freshUserInfo) => useStore.getState().setUserInfo(freshUserInfo),
     });
 
     const logoutMutation = useMutation({

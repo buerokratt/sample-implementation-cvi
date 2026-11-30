@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 import { MenuItem } from "../types/menuItem";
 import useMenuItems from "./useMenuItems";
 import { CountConf } from "../types/countConf";
@@ -8,16 +7,8 @@ const useFilteredMenuItems = (countConf?: CountConf) => {
   const items = useMenuItems(countConf);
   const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
 
-  const { data } = useQuery<{ response: [] }>({
-    queryKey: ['accounts/user-role', 'prod'],
-  });
-
   useEffect(() => {
-    if (!data) {
-      return;
-    }
-    
-    const roles: any[] = data.response;
+    const roles = countConf?.authorities ?? [];
     const rolePermissions = {
       ROLE_ADMINISTRATOR: ["conversations", "training", "analytics", "services", "knowledge-center", "settings"],
       ROLE_SERVICE_MANAGER: ["training", "services"],
@@ -39,7 +30,7 @@ const useFilteredMenuItems = (countConf?: CountConf) => {
     });
 
     setMenuItems(filteredItems ?? []);
-  }, [items, data]);
+  }, [items, countConf?.authorities]);
 
   return menuItems;
 }
