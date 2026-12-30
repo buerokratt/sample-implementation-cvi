@@ -6,7 +6,7 @@ const sse = <T>(url: string, onMessage: (data: T) => void): EventSource => {
     throw new Error('Notification node url is not defined');
   }
   const eventSource = new EventSource(
-      `${notificationNodeUrl}/sse/notifications${url}`
+      `${notificationNodeUrl}/sse/notifications${url}`, { withCredentials: true }
   );
 
   eventSource.onmessage = (event: MessageEvent) => {
