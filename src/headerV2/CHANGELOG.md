@@ -1,6 +1,10 @@
 # Changelog
 All changes to this project will be documented in this file.
 
+## [0.1.59] - 30-12-2026
+
+- Send credentials with notification SSE connections
+
 ## [0.1.58] - 01-12-2026
 
 - Removed session extend logic
